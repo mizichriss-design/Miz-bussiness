@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta http-equiv="Content-Security-Policy" content="default-src 'self' https://tzunvdjwhmoiasskevto.supabase.co; script-src 'self' 'unsafe-inline' https://cdn.tailwindcss.com https://cdn.jsdelivr.net https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com; font-src 'self' https://fonts.gstatic.com https://cdnjs.cloudflare.com; img-src 'self' https: http: data: blob:; media-src 'self' https:; connect-src 'self' https://tzunvdjwhmoiasskevto.supabase.co wss://tzunvdjwhmoiasskevto.supabase.co; base-uri 'self'; form-action 'self';" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta name="google-site-verification" content="mIdTPB67xD1QgQtiK9e2gZViGQEobw86tDSaJKF7gNM" />
   <title>MBG Rwanda — Unified Storefront, Advertiser &amp; Admin Studio</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
@@ -112,6 +113,7 @@
               <span id="gateSlideCounter">1 / 3</span>
             </div>
             <div id="gateSliderCard" class="mbg-slide-animate space-y-2.5">
+              <img id="gateSlideImg" src="" alt="Featured product" class="hidden w-full h-32 object-cover rounded-xl border border-white/20" />
               <div class="flex items-center justify-between gap-2">
                 <span id="gateSlideCategory" class="px-2.5 py-0.5 rounded-full bg-mbgGold-400 text-mbgBlue-950 text-[10px] font-black uppercase">Incubators</span>
                 <span id="gateSlideCondition" class="px-2.5 py-0.5 rounded-full bg-emerald-500/20 border border-emerald-400/50 text-emerald-200 text-[10px] font-black uppercase">NEW</span>
@@ -399,6 +401,13 @@
             <input id="advLocation" type="text" placeholder="Item Location (e.g. Remera, Kigali)" class="px-3 py-2 rounded-xl bg-white border text-xs" />
             <input id="advDesc" type="text" placeholder="Description" class="px-3 py-2 rounded-xl bg-white border text-xs" />
           </div>
+          <div class="rounded-xl border bg-white p-3 space-y-2">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <label class="font-black text-[11px] text-mbgBlue-950"><i class="fas fa-images mr-1 text-mbgBlue-700"></i>Product Photos (up to 3)</label>
+              <input id="advProdPhotosInput" type="file" accept="image/*" multiple onchange="handleProductPhotosSelect(event, 'adv')" class="text-[11px]" />
+            </div>
+            <div id="advProdPhotoPreviews" class="flex flex-wrap gap-2"></div>
+          </div>
           <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
             <div id="advCommissionPreview" class="px-3 py-2 rounded-xl bg-mbgGold-100 border border-mbgGold-400 text-xs font-black text-mbgBlue-950 flex items-center">Listed (+7%): 0 RWF</div>
             <button type="button" onclick="addAdvertiserOwnProduct()" class="px-4 py-2 rounded-xl bg-mbgBlue-900 text-mbgGold-300 font-black text-xs cursor-pointer">+ Add to Stock</button>
@@ -596,6 +605,13 @@
               <input id="admProdLocation" type="text" placeholder="Location (e.g. Remera, Kigali)" class="px-2 py-2 rounded-xl border" />
             </div>
             <input id="admProdSpecs" type="text" placeholder="Specs (e.g. 528 eggs, 220V, auto turn)" class="w-full px-3 py-2 rounded-xl border" />
+            <div class="rounded-xl border bg-slate-50 p-2.5 space-y-2">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <label class="font-black text-[11px] text-mbgBlue-950"><i class="fas fa-images mr-1 text-mbgBlue-700"></i>Product Photos (up to 3)</label>
+                <input id="admProdPhotosInput" type="file" accept="image/*" multiple onchange="handleProductPhotosSelect(event, 'adm')" class="text-[11px]" />
+              </div>
+              <div id="admProdPhotoPreviews" class="flex flex-wrap gap-2"></div>
+            </div>
             <div class="flex gap-2">
               <button type="button" onclick="adminAddProduct(false)" class="flex-1 py-2.5 rounded-xl bg-mbgBlue-900 text-mbgGold-300 font-black cursor-pointer">Save Product</button>
               <button type="button" onclick="adminAddProduct(true)" class="flex-1 py-2.5 rounded-xl bg-emerald-700 text-white font-black cursor-pointer">Import (+20%)</button>
@@ -649,7 +665,6 @@
       </div>
       <!-- CODE & PAGES STUDIO TAB -->
       <div id="admTab-studio" class="hidden p-5 space-y-5 text-xs max-h-[78vh] overflow-y-auto">
-        <!-- Developer Tool Ball Quick Ribbon -->
         <div class="bg-slate-900 text-white rounded-2xl px-4 py-3 flex flex-wrap items-center justify-between gap-3 border border-mbgGold-400/40">
           <div class="flex items-center gap-3">
             <button type="button" onclick="runNaturalCommand('animate')" class="w-10 h-10 rounded-full bg-mbgGold-400 text-mbgBlue-950 flex items-center justify-center shadow-lg anim-pulse cursor-pointer" title="Tool Ball Core">
@@ -669,9 +684,7 @@
         </div>
 
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
-          <!-- LEFT: CREATE NEW PAGE, ANIMATION, CODE PASTE, BUTTON BUILDER, INSTRUCTIONS -->
           <div class="lg:col-span-6 space-y-4">
-            <!-- Create New Page & Animation Style -->
             <div class="rounded-2xl border-2 border-mbgBlue-200 bg-mbgBlue-50/40 p-4 space-y-3">
               <h3 class="font-serif text-xl font-bold text-mbgBlue-950"><i class="fas fa-file-alt text-mbgBlue-700 mr-1.5"></i>Create New Page &amp; Animation Style</h3>
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
@@ -686,7 +699,6 @@
               <textarea id="studioInstructions" rows="2" placeholder="Instructions that must be followed (rules, layout guidelines, usage notes)..." class="w-full px-3 py-2 rounded-xl bg-white border"></textarea>
             </div>
 
-            <!-- Paste Source Code -->
             <div class="rounded-2xl border p-4 space-y-2.5 bg-white">
               <div class="flex flex-wrap items-center justify-between gap-2">
                 <h3 class="font-serif text-xl font-bold text-mbgBlue-950"><i class="fas fa-code text-mbgBlue-700 mr-1.5"></i>Paste Code (HTML / CSS / JS)</h3>
@@ -702,7 +714,6 @@
               <div id="studioCodeStatus" class="text-[11px] font-mono text-slate-600">Status: Ready to paste code.</div>
             </div>
 
-            <!-- Button Shape Builder -->
             <div class="rounded-2xl border p-4 space-y-2.5 bg-white">
               <h3 class="font-serif text-xl font-bold text-mbgBlue-950"><i class="fas fa-shapes text-amber-600 mr-1.5"></i>Customize Buttons (Shape Builder)</h3>
               <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
@@ -725,7 +736,6 @@
             </div>
           </div>
 
-          <!-- RIGHT: LIVE SANDBOXED PREVIEW + PUBLISHED PAGES LIST -->
           <div class="lg:col-span-6 space-y-4">
             <div class="rounded-2xl border p-4 space-y-2.5 bg-slate-50">
               <div class="flex items-center justify-between">
@@ -844,15 +854,16 @@
       categories: [...DEFAULT_CATEGORIES]
     };
     let kycPhotoDraft = [null, null];
+    let productPhotoDrafts = { adv: [], adm: [] };
     let logoTaps = 0, logoTapTimer = null;
     let gateSlides = [];
     let gateSlideIndex = 0;
     let gateSlideTimer = null;
 
     const FALLBACK_SLIDES = [
-      { title: "Automatic Digital Egg Incubator", category: "Incubators", price: 320000, condition: "NEW", specs: "528 eggs • 220V/12V • Auto turning & humidity", location: "Remera, Kigali" },
-      { title: "Kuroiler Poultry & Starter Kit", category: "Poultry", price: 45000, condition: "NEW", specs: "Healthy day-old chicks + drinker & feeder pack", location: "Gasabo, Kigali" },
-      { title: "Heavy-Duty Automotive Diagnostic Tool", category: "Auto Tools", price: 85000, condition: "USED", specs: "OBD2 scanner • Multi-brand Toyota/Hyundai/VW", location: "Kicukiro, Kigali" }
+      { title: "Automatic Digital Egg Incubator", category: "Incubators", price: 320000, condition: "NEW", specs: "528 eggs • 220V/12V • Auto turning & humidity", location: "Remera, Kigali", imageUrl: "" },
+      { title: "Kuroiler Poultry & Starter Kit", category: "Poultry", price: 45000, condition: "NEW", specs: "Healthy day-old chicks + drinker & feeder pack", location: "Gasabo, Kigali", imageUrl: "" },
+      { title: "Heavy-Duty Automotive Diagnostic Tool", category: "Auto Tools", price: 85000, condition: "USED", specs: "OBD2 scanner • Multi-brand Toyota/Hyundai/VW", location: "Kicukiro, Kigali", imageUrl: "" }
     ];
 
     const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -911,6 +922,36 @@
       toast(`Category "${name}" added!`);
     }
 
+    async function handleProductPhotosSelect(event, scope) {
+      const files = Array.from(event.target.files || []).slice(0, 3);
+      const previewEl = document.getElementById(scope === "adv" ? "advProdPhotoPreviews" : "admProdPhotoPreviews");
+      if (!files.length) return;
+      const uploadedUrls = [];
+      for (let i = 0; i < files.length; i++) {
+        const file = files[i];
+        const ext = (file.name.split(".").pop() || "jpg").toLowerCase().replace(/[^a-z0-9]/g, "");
+        const safeUser = (currentSession.email || scope).replace(/[^a-z0-9]/gi, "_");
+        const path = `${safeUser}/${Date.now()}_${i}.${ext}`;
+        const { error } = await sb.storage.from("product-photos").upload(path, file, { upsert: true });
+        if (!error) {
+          const { data } = sb.storage.from("product-photos").getPublicUrl(path);
+          if (data?.publicUrl) uploadedUrls.push(data.publicUrl);
+        } else {
+          const dataUrl = await new Promise((resolve) => {
+            const r = new FileReader();
+            r.onload = () => resolve(r.result);
+            r.readAsDataURL(file);
+          });
+          uploadedUrls.push(dataUrl);
+        }
+      }
+      productPhotoDrafts[scope] = uploadedUrls;
+      if (previewEl) {
+        previewEl.innerHTML = uploadedUrls.map((u) => `<img src="${esc(u)}" alt="Preview" class="w-16 h-16 object-cover rounded-lg border" />`).join("");
+      }
+      toast(`${uploadedUrls.length} photo(s) ready.`);
+    }
+
     /* PRE-LOGIN ANIMATED PRODUCT SLIDER */
     function initGateSlider() {
       gateSlides = products.length ? products.slice(0, 8).map((p) => ({
@@ -919,7 +960,8 @@
         price: p.price || 0,
         condition: (p.condition || "NEW").toUpperCase(),
         specs: p.specs || p.desc || "Verified marketplace listing",
-        location: p.location || "Kigali"
+        location: p.location || "Kigali",
+        imageUrl: p.imageUrl || ""
       })) : FALLBACK_SLIDES;
       gateSlideIndex = 0;
       renderGateSlide();
@@ -935,6 +977,11 @@
       card.classList.remove("mbg-slide-animate");
       void card.offsetWidth;
       card.classList.add("mbg-slide-animate");
+      const gImg = document.getElementById("gateSlideImg");
+      if (gImg) {
+        if (s.imageUrl) { gImg.src = s.imageUrl; gImg.classList.remove("hidden"); }
+        else { gImg.removeAttribute("src"); gImg.classList.add("hidden"); }
+      }
       document.getElementById("gateSlideCounter").textContent = `${gateSlideIndex + 1} / ${gateSlides.length}`;
       document.getElementById("gateSlideCategory").textContent = s.category;
       const condEl = document.getElementById("gateSlideCondition");
@@ -1124,7 +1171,9 @@
         location: r.location || "Kigali",
         ownerEmail: r.owner_email,
         ownerName: r.owner_name,
-        source: r.source
+        source: r.source,
+        imageUrl: r.image_url || (Array.isArray(r.images) && r.images[0]) || "",
+        images: Array.isArray(r.images) ? r.images : (r.image_url ? [r.image_url] : [])
       }));
       orders = (ordRes.data || []).map((r) => ({ id: r.id, orderGroupId: r.order_group_id || r.id, sellerEmail: r.seller_email, sellerName: r.seller_name, owner: r.customer_email || r.user_id, customerName: r.customer_name, phone: r.customer_phone, district: r.district, items: r.items || [], total: r.total_rwf, paymentMethod: r.payment_method, paymentRef: r.payment_ref, status: r.payment_status, createdAt: r.created_at }));
       advertisers = (advRes.data || []).map((r) => ({ id: r.id, name: r.name, fullName: r.full_name, businessName: r.business_name, email: r.email, phone: r.phone, address: r.address, confirmed: r.confirmed, suspended: r.suspended, kycStatus: r.kyc_status, tin: r.tin, legalId: r.legal_id, liveAddress: r.live_address, fullLocation: r.full_location, photos: r.photos || [], lastSecurityCheckAt: r.last_security_check_at || 0, nextSecurityCheckAt: r.next_security_check_at || 0, paymentMethods: r.payment_methods || [] }));
@@ -1190,6 +1239,7 @@
       return `
         <article class="rounded-2xl border bg-white p-4 flex flex-col justify-between gap-3 shadow-sm hover:shadow-md transition">
           <div class="space-y-1.5">
+            ${p.imageUrl ? `<img src="${esc(p.imageUrl)}" alt="${esc(p.title)}" class="w-full h-40 object-cover rounded-xl border border-slate-100 mb-1" />` : `<div class="w-full h-32 rounded-xl bg-mbgBlue-50 border border-mbgBlue-100 flex items-center justify-center text-mbgBlue-300 text-xs font-bold mb-1"><i class="fas fa-image mr-1.5"></i>No photo</div>`}
             <div class="flex justify-between items-center text-[10px] font-black uppercase">
               <div class="flex items-center gap-1.5">${condBadge}<span class="text-mbgBlue-800">${esc(p.category)}</span></div>
               <button type="button" onclick="toggleWishlist(${p.id})" class="text-rose-600 cursor-pointer"><i class="fas fa-heart"></i></button>
@@ -1409,7 +1459,7 @@
       document.getElementById("advIdentityBanner").textContent = `${adv.businessName || adv.name} • ${adv.email}`;
       document.getElementById("advStatusBadge").textContent = adv.suspended ? "SUSPENDED" : (adv.confirmed ? `VERIFIED • ${days}d` : adv.kycStatus);
       document.getElementById("advKycSummaryText").textContent = `Next 30-day checkup: ${days} day(s).`;
-      document.getElementById("advOwnStockList").innerHTML = products.filter((p) => p.ownerEmail === adv.email).map((p) => `<div class="rounded-xl border bg-white p-3 text-xs"><strong>${esc(p.title)}</strong> <span class="text-[10px] font-bold text-mbgBlue-700">[${esc(p.category)} &bull; ${esc(p.condition)}]</span> — ${rwf(p.price)} (${p.stock})</div>`).join("");
+      document.getElementById("advOwnStockList").innerHTML = products.filter((p) => p.ownerEmail === adv.email).map((p) => `<div class="rounded-xl border bg-white p-3 text-xs flex items-center gap-2.5">${p.imageUrl ? `<img src="${esc(p.imageUrl)}" alt="" class="w-11 h-11 rounded-lg object-cover border shrink-0" />` : ""}<div><strong>${esc(p.title)}</strong> <span class="text-[10px] font-bold text-mbgBlue-700">[${esc(p.category)} &bull; ${esc(p.condition)}]</span> — ${rwf(p.price)} (${p.stock})</div></div>`).join("");
       document.getElementById("advPaymentMethodsList").innerHTML = (adv.paymentMethods || []).map((m) => `<div class="rounded-xl border bg-white p-3 text-xs"><strong>${esc(m.name)}</strong>: ${esc(m.code)}</div>`).join("");
       document.getElementById("advMyOrdersList").innerHTML = orders.filter((o) => o.sellerEmail === adv.email).map((o) => `<div class="rounded-xl border bg-slate-50 p-3 flex justify-between"><span>${esc(o.id)} • ${esc(o.customerName)}</span><strong>${rwf(o.total)}</strong></div>`).join("");
       const locked = !adv.confirmed || adv.suspended;
@@ -1426,6 +1476,7 @@
       const adv = advertisers.find((a) => a.email === currentSession.email); if (!adv) return;
       const title = document.getElementById("advTitle").value.trim(); const base = Number(document.getElementById("advBasePrice").value || 0);
       if (!title || base <= 0) return toast("Enter title and price.");
+      const imgs = productPhotoDrafts.adv || [];
       const payload = {
         id: Date.now(),
         title,
@@ -1437,16 +1488,22 @@
         specs: document.getElementById("advSpecs").value.trim(),
         condition: document.getElementById("advCondition").value,
         location: document.getElementById("advLocation").value.trim() || adv.fullLocation || "Kigali",
+        image_url: imgs[0] || "",
+        images: imgs,
         source: "ADVERTISER",
         owner_email: adv.email,
         owner_name: adv.businessName || adv.name
       };
       const { error } = await sb.from("products").insert(payload);
       if (error) {
-        // fallback if optional specs/condition/location columns aren't in table yet
-        delete payload.specs; delete payload.condition; delete payload.location;
+        delete payload.specs; delete payload.condition; delete payload.location; delete payload.image_url; delete payload.images;
         await sb.from("products").insert(payload);
       }
+      productPhotoDrafts.adv = [];
+      const advPrev = document.getElementById("advProdPhotoPreviews");
+      const advInp = document.getElementById("advProdPhotosInput");
+      if (advPrev) advPrev.innerHTML = "";
+      if (advInp) advInp.value = "";
       await loadAllSupabaseData(); renderAdvertiserPanel(); renderCatalog(); toast("Added to stock.");
     }
     async function addAdvertiserPaymentMethod() {
@@ -1483,7 +1540,7 @@
       if (tab === "wishlists") document.getElementById("adminWishlistsList").innerHTML = wishlists.map((w) => `<div class="p-3 rounded-xl border bg-rose-50/40"><strong>${esc(w.customer_name)}</strong>: ${esc(w.note || "")}</div>`).join("");
       if (tab === "products") {
         syncCategorySelects();
-        document.getElementById("adminProductsList").innerHTML = products.map((p) => `<div class="p-2.5 rounded-xl border flex justify-between items-center gap-2"><div><strong>${esc(p.title)}</strong> <span class="text-[10px] text-mbgBlue-700 font-bold">[${esc(p.category)} • ${esc(p.condition)}]</span> — ${rwf(p.price)}</div><button type="button" onclick="deleteProduct(${p.id})" class="text-rose-700 font-bold cursor-pointer">Delete</button></div>`).join("");
+        document.getElementById("adminProductsList").innerHTML = products.map((p) => `<div class="p-2.5 rounded-xl border flex justify-between items-center gap-2"><div class="flex items-center gap-2.5">${p.imageUrl ? `<img src="${esc(p.imageUrl)}" alt="" class="w-10 h-10 rounded-lg object-cover border shrink-0" />` : ""}<div><strong>${esc(p.title)}</strong> <span class="text-[10px] text-mbgBlue-700 font-bold">[${esc(p.category)} • ${esc(p.condition)}]</span> — ${rwf(p.price)}</div></div><button type="button" onclick="deleteProduct(${p.id})" class="text-rose-700 font-bold cursor-pointer">Delete</button></div>`).join("");
       }
       if (tab === "payments") document.getElementById("adminPaymentMethodsList").innerHTML = paymentMethods.map((m) => `<div class="p-2.5 rounded-xl border"><strong>${esc(m.name)}</strong> — ${esc(m.code)}</div>`).join("");
       if (tab === "socials") document.getElementById("adminSocialsList").innerHTML = socials.map((s) => `<div class="p-2.5 rounded-xl border">${esc(s.name)}: ${esc(s.url)}</div>`).join("");
@@ -1507,6 +1564,7 @@
     async function markOrderPaid(id) { await sb.from("orders").update({ payment_status: "PAID", tracking_status: "Payment Confirmed" }).eq("id", id); await loadAllSupabaseData(); renderAdminOrders(); toast("Marked PAID."); }
     async function adminAddProduct(isImport) {
       const title = document.getElementById("admProdTitle").value.trim(); const base = Number(document.getElementById("admProdPrice").value || 0); if (!title || base <= 0) return toast("Enter title and price.");
+      const imgs = productPhotoDrafts.adm || [];
       const payload = {
         id: Date.now(),
         title: isImport ? `[Import] ${title}` : title,
@@ -1516,15 +1574,22 @@
         specs: document.getElementById("admProdSpecs").value.trim(),
         condition: document.getElementById("admProdCondition").value,
         location: document.getElementById("admProdLocation").value.trim() || "Kigali",
+        image_url: imgs[0] || "",
+        images: imgs,
         source: isImport ? "IMPORT" : "MBG",
         owner_email: "mbg_admin",
         owner_name: "Mizi Business Group"
       };
       const { error } = await sb.from("products").insert(payload);
       if (error) {
-        delete payload.specs; delete payload.condition; delete payload.location;
+        delete payload.specs; delete payload.condition; delete payload.location; delete payload.image_url; delete payload.images;
         await sb.from("products").insert(payload);
       }
+      productPhotoDrafts.adm = [];
+      const admPrev = document.getElementById("admProdPhotoPreviews");
+      const admInp = document.getElementById("admProdPhotosInput");
+      if (admPrev) admPrev.innerHTML = "";
+      if (admInp) admInp.value = "";
       await loadAllSupabaseData(); renderCatalog(); switchAdminTab("products"); toast("Product saved.");
     }
     async function deleteProduct(id) { await sb.from("products").delete().eq("id", id); await loadAllSupabaseData(); renderCatalog(); switchAdminTab("products"); }
@@ -1705,7 +1770,6 @@
         else toast(`Command "${raw}" executed.`);
       }
     }
-
 
     /* === ADMIN-GATED CUSTOMER CHATBOT API & ICON === */
     let sessionAiApiKey = "";
